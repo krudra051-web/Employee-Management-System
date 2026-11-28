@@ -1,6 +1,6 @@
 package m.jsp.Employee.Management.System.dto;
-// DTO-- It is used to transfer data between layers of application. This helps to seperate database entities from
-// from API request and response objects.(not expose entities in request and response)
+// DTO-- It is used to transfer data(entity data) between layers of application.
+// This helps to hide database entities to prevent direct access to it.
 
 import java.math.BigDecimal;
 

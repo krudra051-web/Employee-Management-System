@@ -10,7 +10,7 @@ import org.springframework.security.web.SecurityFilterChain;
 
 @Configuration
 public class SecurityConfig {
-   //Security Filter chain controls Api access based on roles
+   //Security Filter chain controls Api access based on roles and authenticate.
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http)
             throws Exception {
