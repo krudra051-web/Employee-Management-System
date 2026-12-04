@@ -1,6 +1,5 @@
 package m.jsp.Employee.Management.System.Entity;
 
-
 //Entity class--java class which represents table in database.
 //fields of class represent columns of table.
 import java.math.BigDecimal;
@@ -12,66 +11,75 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
-
 @Entity
-@Table(name="employee")
+@Table(name = "employee")
 public class Employee {
 	@Id
-	@GeneratedValue(strategy=GenerationType.IDENTITY)
- private Long id;
-	@Column(name="first_name", nullable=false)
- private String firstName;
-	@Column(name="lastname" , nullable=false)
- private String lastName;
-	@Column(unique= true, nullable=false)
- private String email;
- private String department;
- private BigDecimal salary;
- // Default Constructor
- public Employee() {
- 	
- }
- // Getters and Setters
+	@GeneratedValue(strategy = GenerationType.IDENTITY)
+	private Long id;
+	@Column(name = "first_name", nullable = false)
+	private String firstName;
+	@Column(name = "lastname", nullable = false)
+	private String lastName;
+	@Column(unique = true, nullable = false)
+	private String email;
+	private String department;
+	private BigDecimal salary;
+
+	// Default Constructor
+	public Employee() {
+
+	}
+
+	// Getters and Setters
 	public Long getId() {
 		return id;
 	}
+
 	public void setId(Long id) {
 		this.id = id;
 	}
+
 	public String getFirstName() {
 		return firstName;
 	}
+
 	public void setFirstName(String firstName) {
 		this.firstName = firstName;
 	}
+
 	public String getLastName() {
 		return lastName;
 	}
+
 	public void setLastName(String lastName) {
 		this.lastName = lastName;
 	}
+
 	public String getEmail() {
 		return email;
 	}
+
 	public void setEmail(String email) {
 		this.email = email;
 	}
+
 	public String getDepartment() {
 		return department;
 	}
+
 	public void setDepartment(String department) {
 		this.department = department;
 	}
+
 	public BigDecimal getSalary() {
 		return salary;
 	}
+
 	public void setSalary(BigDecimal salary) {
 		this.salary = salary;
 	}
- 
- 
- 
- 
+
 }
 
 //Annotations used to create Entity class
