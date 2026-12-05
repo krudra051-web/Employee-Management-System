@@ -1,81 +1,79 @@
-import axios from 'axios';  // to send HTTP request to API 
-// Axios helps to connect backend APIs with React application. and use their respones to dispaly contnets on UI.
 
+import axios from 'axios';
 
+// Backend base URL
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080/api';
 
-const api = axios.create({   // create() to create axios
-    baseURL: 'http://localhost:8080/api/employee',
+console.log(API_BASE_URL)
+// Create one Axios instance for all APIs
+const api = axios.create({
+    baseURL: API_BASE_URL
 });
 
-// Connect to Register Api in backed to register user
-export const registerUser = (register) => {
-    return api.post('http://localhost:8080/api/auth/register', register);  // register object is added as JSON object(Request body)
-};
-
-
-
-export const getAllEmployees = () => {  // get all employee recoreds (with each request username and password is sent to backend for verification to provide access to protected APIs )
-    return api.get('/all');
-};
-
-export const addEmployee = (employee) => {// add employee data to backend
-    return api.post('', employee);   // need same end point and employee JSON object as request body
-};
-
-export const updateEmployee = (id, employee) => { // updates an employee using id
-    return api.put(`/${id}`, employee);
-};
-
-export const deleteEmployee = (id) => { // deletes employee using id
-    return api.delete(`/${id}`); // path variable 
-};
-
-// finds employee with pagination and sorting from backend API
-export const getEmployeesWithPagination = (page, size, sortBy = 'firstName', direction = 'asc') => {
-    return api.get('/pagination', {                          // Request parameters are send as JSON object.
-        params: {
-            page: page,
-            size: size,
-            sortBy: sortBy,
-            direction: direction
-        }
-    });
-};
-
-// After user logins in application then provides username and password
-// HTTP Basic Authentication-- configure  username and password(basic authentication details) using axios default auth property for API request. 
-// and user crendentials are removed  when user log out from application.
-// axios istance contains basic authentication configuration
-
-// configure or set user credentials using axios defaults  auth property with "api"
-export const setBasicAuth = (username, password) => { // every request made with "api" carry loggedin (authenticated) user credentials in backend
+// Configure Basic Authentication
+export const setBasicAuth = (username, password) => {
     api.defaults.auth = {
         username: username,
-        password: password          // configure username and password for api request using auth property of axios.
+        password: password
     };
 };
 
-// To remove user credentials during logout using axios deafaults and auth property.
+// Clear authentication during logout
 export const clearBasicAuth = () => {
-    delete api.defaults.auth;           // use delete before axios auth property
+    delete api.defaults.auth;
 };
 
-
-// role based access control  -- to get username and role of current autenticated user who is already logged in application.
-// To verify or authenticate user by sending request to protected API in backend after successful verfication it gives current user details as response.
-export const getCurrentUser = () => {   // Fetch current user from backend
-    return api.get('http://localhost:8080/api/auth/me');
+// Register user
+export const registerUser = (register) => {
+    return api.post('/auth/register', register);
 };
 
-// To connect with Employee Statistics API in backend
+// Get current authenticated user
+export const getCurrentUser = () => {
+    return api.get('/auth/me');
+};
+
+// Get all employees
+export const getAllEmployees = () => {
+    return api.get('/employee/all');
+};
+
+// Add employee
+export const addEmployee = (employee) => {
+    return api.post('/employee', employee);
+};
+
+// Update employee
+export const updateEmployee = (id, employee) => {
+    return api.put(`/employee/${id}`, employee);
+};
+
+// Delete employee
+export const deleteEmployee = (id) => {
+    return api.delete(`/employee/${id}`);
+};
+
+// Pagination and sorting
+export const getEmployeesWithPagination = (
+    page, size, sortBy = 'firstName', direction = 'asc'
+) => {
+    return api.get('/employee/pagination', {
+        params: { page, size, sortBy, direction }
+    });
+};
+
+// Employee statistics
 export const getEmployeeStatistics = () => {
-    return api.get('/statistics');
+    return api.get('/employee/statistics');
 };
-// To search employees based on all fields in search box
+
+// Search employees
 export const searchEmployees = (
-    keyword, page, size, sortBy = 'firstName', direction = 'asc') => {
-    return api.get('/search', {
+    keyword, page, size, sortBy = 'firstName', direction = 'asc'
+) => {
+    return api.get('/employee/search', {
         params: { keyword, page, size, sortBy, direction }
     });
 };
+
 export default api;
