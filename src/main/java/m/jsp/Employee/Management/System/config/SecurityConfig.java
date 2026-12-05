@@ -1,8 +1,8 @@
+
 package m.jsp.Employee.Management.System.config;
 
 import java.util.List;
 
-// Spring security configuration class
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -16,34 +16,52 @@ import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
 @Configuration
 public class SecurityConfig {
-	// Security Filter chain controls Api access based on roles and authenticate.
+
+	// Security Filter Chain
 	@Bean
 	public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 
-		http.csrf(csrf -> csrf.disable()).cors(cors -> cors.configurationSource(corsConfigurationSource()))
+		http.csrf(csrf -> csrf.disable())
+
+				.cors(cors -> cors.configurationSource(corsConfigurationSource()))
+
 				.authorizeHttpRequests(auth -> auth
-						// Registration is public can be accessed by all users.(new users)
+
+						// Registration and authentication APIs are public
 						.requestMatchers("/api/auth/**").permitAll()
-						// User role can only access GET employees APIs
+
+						// USER and ADMIN can access GET employee APIs
 						.requestMatchers(HttpMethod.GET, "/api/employee/**").hasAnyRole("ADMIN", "USER")
-						// Admin role can access all APIs in employee controller
-						.requestMatchers("/api/employee/**").hasRole("ADMIN").anyRequest().authenticated())
+
+						// Only ADMIN can access other employee APIs
+						.requestMatchers("/api/employee/**").hasRole("ADMIN")
+
+						// All other requests require authentication
+						.anyRequest().authenticated())
+
 				.httpBasic(basic -> {
 				});
 
 		return http.build();
 	}
 
+	// CORS Configuration
 	@Bean
 	public CorsConfigurationSource corsConfigurationSource() {
+
 		CorsConfiguration configuration = new CorsConfiguration();
 
-		configuration.setAllowedOrigins(List.of("http://localhost:5173"));
+		// Allowed frontend origins
+		configuration.setAllowedOrigins(
+				List.of("http://localhost:5173", "https://employee-management-system-git-main-jsp-0ff4.vercel.app"));
 
+		// Allowed HTTP methods
 		configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
 
+		// Allowed request headers
 		configuration.setAllowedHeaders(List.of("Authorization", "Content-Type"));
 
+		// Allow Basic Authentication credentials
 		configuration.setAllowCredentials(true);
 
 		UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
@@ -51,25 +69,11 @@ public class SecurityConfig {
 		source.registerCorsConfiguration("/**", configuration);
 
 		return source;
-
 	}
 
-	// Login Password Encryption using BCrypt. (called internally by
-	// PasswordEncoder)
+	// BCrypt Password Encoder
 	@Bean
 	public PasswordEncoder passwordEncoder() {
-		return new BCryptPasswordEncoder(); // returns password encoder type output
+		return new BCryptPasswordEncoder();
 	}
 }
-
-// Spring security makes APIs endpoints secure which cannot be accessed without authentication
-// Spring security blocks the requests if made without autentication and returns 401 unauthroized.
-// Spring security uses security filter chain to secure the application/
-
-// BCrypt--is password encoder used to  performs password encryption. It converts original password into secure hash and store in database.
-// During login, Spring security verifies the entered password against that hash.
-
-// PasswordEncoder is predefined interface which provides encode(orignial password) to encode the password using BCrypt
-// matches(orignal pass , encoded password) to verify original password with encoded password(stored BCrypt hash).
-// matches() returns true when entered password matches the stored BCrypt hash.then only 
-// user will be allowed to login in into the application.
