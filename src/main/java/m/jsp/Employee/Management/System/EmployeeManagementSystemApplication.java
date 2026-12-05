@@ -8,17 +8,17 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 // @Component scan-- It used to configure the package in which spring managed components are present.
 // @Enable Auto Configuration-- It is used to enable configurations of Spring MVC (Dispatcher servlet and Intialization of Apache Tomcat server)
 
-
-
-@SpringBootApplication              // main application class
+@SpringBootApplication // main application class
 public class EmployeeManagementSystemApplication {
 
 	public static void main(String[] args) {
-		SpringApplication.run(EmployeeManagementSystemApplication.class, args);// to start the spring application context, enabling auto-configurations, configure the packages for bean creation, starts the embedded server  
+		SpringApplication.run(EmployeeManagementSystemApplication.class, args);// to start the spring application
+																				// context, enabling
+																				// auto-configurations, configure the
+																				// package for bean creation, starts the
+																				// embedded server
 	}
 
 }
-
-
 
 // @Spring boot application scan the package in which main application class is present and its subpackages
