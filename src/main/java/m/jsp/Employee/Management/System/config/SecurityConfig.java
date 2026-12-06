@@ -53,7 +53,8 @@ public class SecurityConfig {
 
 		// Allowed frontend origins
 		configuration.setAllowedOrigins(
-				List.of("http://localhost:5173", "https://employee-management-system-git-main-jsp-0ff4.vercel.app"));
+				List.of("http://localhost:5173", "https://employee-management-system-git-main-jsp-0ff4.vercel.app",
+						"https://employee-management-system-jsp-0ff4.vercel.app"));
 
 		// Allowed HTTP methods
 		configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
